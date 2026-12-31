@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>New Year 2027 Surprise 🎀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Typography & Theme Transitions */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #ffffff;
+            color: #4a2e36;
+            transition: background 1s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: manipulation;
+        }
+
+        body.bg-stage-1 {
+            background: #ffffff;
+        }
+        body.bg-stage-2,
+        body.bg-stage-3 {
+            background: radial-gradient(circle at center, #fff6f8 0%, #ffffff 78%);
+        }
+        body.bg-stage-4 {
+            background: linear-gradient(155deg, #fff5f8 0%, #ffe8f0 45%, #fde2ec 100%);
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Stage Containers */
+        .stage {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            overflow-y: auto;
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        .stage-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(14px);
+            z-index: 5;
+        }
+
+        .stage-active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 20;
+        }
+
+        /* Ambient Petals & Sparkles Canvas */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        /* ==========================================
+           STAGE 1: CSS SATIN PINK RIBBON BOW
+           ========================================== */
+        .bow-trigger {
+            position: relative;
+            width: 240px;
+            height: 200px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bowFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 18px 26px rgba(219, 112, 147, 0.25));
+            transition: transform 0.25s ease;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        .bow-trigger:hover {
+            transform: scale(1.04);
+        }
+
+        @keyframes bowFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .bow-part {
+            position: absolute;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.75s ease;
+        }
+
+        /* Left & Right Satin Loops */
+        .bow-loop-left {
+            width: 102px;
+            height: 76px;
+            left: 22px;
+            top: 46px;
+            border-radius: 65% 45% 55% 65% / 75% 45% 60% 55%;
+            background: radial-gradient(circle at 35% 30%, #ffd6e5 0%, #f472b6 55%, #be185d 100%);
+            transform: rotate(-18deg);
+            box-shadow: inset 6px 8px 14px rgba(255, 255, 255, 0.55),
+                        inset -8px -6px 14px rgba(131, 24, 67, 0.35);
+        }
+
+        .bow-loop-left::after {
+            content: '';
+            position: absolute;
+            width: 48px;
+            height: 24px;
+            right: 12px;
+            top: 26px;
+            border-radius: 50%;
+            background: rgba(131, 24, 67, 0.28);
+            transform: rotate(12deg);
+        }
+
+        .bow-loop-right {
+            width: 102px;
+            height: 76px;
+            right: 22px;
+            top: 46px;
+            border-radius: 45% 65% 65% 55% / 45% 75% 55% 60%;
+            background: radial-gradient(circle at 65% 30%, #ffd6e5 0%, #f472b6 55%, #be185d 100%);
+            transform: rotate(18deg);
+            box-shadow: inset -6px 8px 14px rgba(255, 255, 255, 0.55),
+                        inset 8px -6px 14px rgba(131, 24, 67, 0.35);
+        }
+
+        .bow-loop-right::after {
+            content: '';
+            position: absolute;
+            width: 48px;
+            height: 24px;
+            left: 12px;
+            top: 26px;
+            border-radius: 50%;
+            background: rgba(131, 24, 67, 0.28);
+            transform: rotate(-12deg);
+        }
+
+        /* Curved Ribbon Tails */
+        .bow-tail-left {
+            width: 42px;
+            height: 98px;
+            left: 74px;
+            top: 96px;
+            background: linear-gradient(155deg, #f472b6 0%, #db2777 70%, #9d174d 100%);
+            border-radius: 12px 12px 4px 4px;
+            transform: rotate(24deg);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            box-shadow: inset 4px 0 8px rgba(255, 255, 255, 0.35);
+        }
+
+        .bow-tail-right {
+            width: 42px;
+            height: 98px;
+            right: 74px;
+            top: 96px;
+            background: linear-gradient(205deg, #f472b6 0%, #db2777 70%, #9d174d 100%);
+            border-radius: 12px 12px 4px 4px;
+            transform: rotate(-24deg);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            box-shadow: inset -4px 0 8px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Center Satin Knot */
+        .bow-knot {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle at 38% 30%, #ffe4ee 0%, #ec4899 55%, #9d174d 100%);
+            box-shadow: 0 6px 14px rgba(131, 24, 67, 0.35),
+                        inset 2px 3px 6px rgba(255, 255, 255, 0.65);
+            z-index: 3;
+        }
+
+        /* Untie Split Animation */
+        .bow-trigger.untying {
+            animation: none;
+            pointer-events: none;
+        }
+        .bow-trigger.untying .bow-loop-left {
+            transform: translate(-95px, -16px) rotate(-42deg) scale(0.95);
+            opacity: 0;
+        }
+        .bow-trigger.untying .bow-loop-right {
+            transform: translate(95px, -16px) rotate(42deg) scale(0.95);
+            opacity: 0;
+        }
+        .bow-trigger.untying .bow-tail-left {
+            transform: translate(-45px, 65px) rotate(40deg);
+            opacity: 0;
+        }
+        .bow-trigger.untying .bow-tail-right {
+            transform: translate(45px, 65px) rotate(-40deg);
+            opacity: 0;
+        }
+        .bow-trigger.untying .bow-knot {
+            transform: translateX(-50%) scale(0.35);
+            opacity: 0;
+        }
+
+        /* ==========================================
+           STAGE 2: 3D FLIP COUPON CARDS
+           ========================================== */
+        .coupon-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 168px;
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            outline: none;
+        }
+
+        .coupon-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .coupon-card.flipped .coupon-inner {
+            transform: rotateY(180deg);
+        }
+
+        .coupon-front,
+        .coupon-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.85rem;
+            text-align: center;
+        }
+
+        .coupon-front {
+            background: linear-gradient(145deg, #ffffff 0%, #fff1f5 100%);
+            border: 1.5px solid #fbcfe8;
+            box-shadow: 0 10px 22px -8px rgba(244, 114, 182, 0.25);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .coupon-card:not(.flipped):hover .coupon-front {
+            transform: translateY(-4px);
+            border-color: #f472b6;
+            box-shadow: 0 14px 28px -8px rgba(244, 114, 182, 0.38);
+        }
+
+        .coupon-back {
+            background: linear-gradient(145deg, #fce7f3 0%, #fbcfe8 100%);
+            border: 1.5px solid #ec4899;
+            box-shadow: 0 12px 26px -8px rgba(236, 72, 153, 0.32);
+            transform: rotateY(180deg);
+        }
+
+        /* Sparkle & Confetti Burst Elements */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 1.25rem;
+            animation: burstOut 0.95s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+            }
+        }
+
+        /* ==========================================
+           STAGE 3: PLAYFUL NO BUTTON ARENA
+           ========================================== */
+        .choice-arena {
+            position: relative;
+            width: 100%;
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        #no-btn {
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.25s ease;
+        }
+
+        /* ==========================================
+           STAGE 4: BOUQUET & NOTE ANIMATIONS
+           ========================================== */
+        .bouquet-sway {
+            transform-origin: center bottom;
+            animation: gentleSway 4.2s ease-in-out infinite;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+
+        .bouquet-bloom {
+            transform-origin: center bottom;
+            animation: bloomIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bloomIn {
+            0% { transform: scale(0.75) translateY(18px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 36px -12px rgba(190, 24, 93, 0.16);
+        }
+
+        .romantic-title-glow {
+            color: #9f1239;
+            text-shadow: 0 2px 16px rgba(244, 114, 182, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-stage-1">
+
+    <!-- Floating Petals / Sparkles Canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Floating Audio Toggle Button (Top-Right) -->
+    <button id="audio-toggle"
+            type="button"
+            class="fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-white/85 border border-pink-200 shadow-sm backdrop-blur-md flex items-center gap-1.5 text-rose-600 hover:bg-pink-50 transition-all active:scale-95 text-xs font-medium opacity-0 pointer-events-none cursor-pointer"
+            aria-label="Toggle Sound">
+        <span id="audio-icon">🎵</span>
+        <span id="audio-label">Sound On</span>
+    </button>
+
+    <!-- ==========================================
+         STAGE 1: WHITE SATIN BOW REVEAL
+         ========================================== -->
+    <section id="stage-1" class="stage stage-active">
+        <div class="flex flex-col items-center justify-center text-center">
+            <button id="bow-trigger" type="button" class="bow-trigger" aria-label="Untie ribbon bow">
+                <span class="bow-part bow-tail-left"></span>
+                <span class="bow-part bow-tail-right"></span>
+                <span class="bow-part bow-loop-left"></span>
+                <span class="bow-part bow-loop-right"></span>
+                <span class="bow-part bow-knot"></span>
+            </button>
+
+            <h1 class="font-serif-elegant text-xl sm:text-2xl font-medium text-rose-900 mt-4 tracking-wide">
+                Untie for a tiny 2027 surprise
+            </h1>
+            <p class="text-xs text-rose-400 mt-2 tracking-widest uppercase">
+                Tap the bow
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STAGE 2: 2027 SECRET COUPON VAULT
+         ========================================== -->
+    <section id="stage-2" class="stage stage-hidden">
+        <div class="w-full max-w-xl bg-white/90 backdrop-blur-md border border-pink-100 rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-100/60 text-center my-auto">
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-medium text-rose-900 mb-2 leading-snug">
+                Unlock Your 2027 Secret Coupons
+            </h2>
+
+            <div class="inline-flex items-center px-4 py-1 rounded-full bg-rose-50 border border-pink-200 text-xs sm:text-sm font-medium text-rose-600 mb-6">
+                <span id="vault-progress">0 of 3 unlocked</span>
+            </div>
+
+            <!-- 3 Responsive 3D Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
+                <!-- Card 1 -->
+                <button type="button" class="coupon-card" data-perk="1" aria-label="Unlock Coupon #1">
+                    <div class="coupon-inner">
+                        <div class="coupon-front">
+                            <span class="text-3xl mb-2">💌</span>
+                            <span class="font-serif-elegant text-base font-semibold text-rose-900">Coupon #1</span>
+                            <span class="text-[11px] text-rose-400 mt-1">Tap to flip</span>
+                        </div>
+                        <div class="coupon-back">
+                            <span class="text-lg mb-1.5">💌</span>
+                            <span class="text-xs font-semibold text-rose-900 leading-snug">
+                                Message me whenever you want — I'll always be here to listen to you
+                            </span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Card 2 -->
+                <button type="button" class="coupon-card" data-perk="2" aria-label="Unlock Coupon #2">
+                    <div class="coupon-inner">
+                        <div class="coupon-front">
+                            <span class="text-3xl mb-2">🤍</span>
+                            <span class="font-serif-elegant text-base font-semibold text-rose-900">Coupon #2</span>
+                            <span class="text-[11px] text-rose-400 mt-1">Tap to flip</span>
+                        </div>
+                        <div class="coupon-back">
+                            <span class="text-lg mb-1.5">🤍</span>
+                            <span class="text-xs font-semibold text-rose-900 leading-snug">
+                                I'll stand by your side through every tough time
+                            </span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Card 3 -->
+                <button type="button" class="coupon-card" data-perk="3" aria-label="Unlock Coupon #3">
+                    <div class="coupon-inner">
+                        <div class="coupon-front">
+                            <span class="text-3xl mb-2">🍜</span>
+                            <span class="font-serif-elegant text-base font-semibold text-rose-900">Coupon #3</span>
+                            <span class="text-[11px] text-rose-400 mt-1">Tap to flip</span>
+                        </div>
+                        <div class="coupon-back">
+                            <span class="text-lg mb-1.5">🍜</span>
+                            <span class="text-xs font-semibold text-rose-900 leading-snug">
+                                I wish we could go out and try Korean food together someday
+                            </span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Glowing Continue Button -->
+            <div class="min-h-[48px] flex items-center justify-center">
+                <button id="continue-gift-btn"
+                        type="button"
+                        class="opacity-0 pointer-events-none scale-95 px-7 py-3 rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-300/70 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    Continue to your gift →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STAGE 3: PLAYFUL YES / NO GIFT PROMPT
+         ========================================== -->
+    <section id="stage-3" class="stage stage-hidden">
+        <div class="w-full max-w-md bg-white/90 backdrop-blur-md border border-pink-100 rounded-3xl p-7 sm:p-9 shadow-xl shadow-pink-100/60 text-center">
+            <div class="text-4xl mb-3">🎁</div>
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-medium text-rose-900 mb-2 leading-snug">
+                Can I give you a small New Year gift?
+            </h2>
+
+            <p id="no-tooltip" class="text-sm text-rose-500 font-medium h-6 mb-3 opacity-0 transition-opacity duration-200">
+                Nice try! Tap Yes 😄
+            </p>
+
+            <div id="choice-arena" class="choice-arena">
+                <button id="yes-btn"
+                        type="button"
+                        class="px-8 py-3 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-semibold text-base shadow-lg shadow-pink-300 hover:scale-105 active:scale-95 transition-all cursor-pointer z-10">
+                    Yes!
+                </button>
+
+                <button id="no-btn"
+                        type="button"
+                        class="px-7 py-3 rounded-full bg-pink-50 border border-pink-200 text-rose-500 font-medium text-base hover:bg-pink-100 cursor-pointer z-10">
+                    No
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STAGE 4: ANIMATED PINK BOUQUET & NOTE
+         ========================================== -->
+    <section id="stage-4" class="stage stage-hidden">
+        <div class="flex flex-col items-center justify-center w-full max-w-md my-auto px-2">
+
+            <!-- Animated Pink Rose Bouquet -->
+            <div class="bouquet-sway mb-2">
+                <svg class="bouquet-bloom w-60 h-64 sm:w-68 sm:h-72 mx-auto" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="paperCream" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fffdf9"/>
+                            <stop offset="100%" stop-color="#e0f2fe"/>
+                        </linearGradient>
+                        <linearGradient id="paperFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fefce8" stop-opacity="0.96"/>
+                            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+                        </linearGradient>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#86efac"/>
+                            <stop offset="100%" stop-color="#15803d"/>
+                        </linearGradient>
+                        <radialGradient id="roseMain" cx="45%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#fff1f2"/>
+                            <stop offset="50%" stop-color="#f9a8d4"/>
+                            <stop offset="100%" stop-color="#db2777"/>
+                        </radialGradient>
+                        <radialGradient id="roseDeep" cx="45%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#fbcfe8"/>
+                            <stop offset="45%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#9d174d"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Back Wrapping Paper -->
+                    <path d="M64 148 L112 66 L160 112 L208 66 L256 148 L192 266 L128 266 Z" fill="url(#paperCream)" stroke="#bae6fd" stroke-width="1.5"/>
+
+                    <!-- Green Leaves -->
+                    <path d="M120 185 C88 138, 74 102, 88 78 C108 98, 124 138, 134 182 Z" fill="url(#leafGrad)"/>
+                    <path d="M200 185 C232 138, 246 102, 232 78 C212 98, 196 138, 186 182 Z" fill="url(#leafGrad)"/>
+                    <path d="M154 176 C146 122, 148 78, 160 56 C172 78, 174 122, 166 176 Z" fill="url(#leafGrad)"/>
+
+                    <!-- Pink Roses -->
+                    <g transform="translate(160, 108)">
+                        <circle cx="0" cy="0" r="27" fill="url(#roseMain)"/>
+                        <path d="M-16 -7 C-9 -20, 11 -20, 17 -5 C20 9, 5 20, -10 16" stroke="#fff1f2" stroke-width="2" fill="none"/>
+                        <circle cx="0" cy="0" r="5" fill="#be185d" opacity="0.4"/>
+                    </g>
+                    <g transform="translate(115, 134)">
+                        <circle cx="0" cy="0" r="25" fill="url(#roseDeep)"/>
+                        <path d="M-14 -6 C-8 -18, 9 -18, 15 -5 C18 8, 5 18, -9 14" stroke="#fce7f3" stroke-width="2" fill="none"/>
+                    </g>
+                    <g transform="translate(205, 134)">
+                        <circle cx="0" cy="0" r="25" fill="url(#roseDeep)"/>
+                        <path d="M-14 -6 C-8 -18, 9 -18, 15 -5 C18 8, 5 18, -9 14" stroke="#fce7f3" stroke-width="2" fill="none"/>
+                    </g>
+                    <g transform="translate(160, 150)">
+                        <circle cx="0" cy="0" r="30" fill="url(#roseMain)"/>
+                        <path d="M-18 -9 C-9 -24, 12 -24, 20 -7 C24 11, 7 24, -11 19" stroke="#f472b6" stroke-width="2" fill="none"/>
+                        <circle cx="0" cy="0" r="6" fill="#be185d" opacity="0.35"/>
+                    </g>
+
+                    <!-- Front Cream/Light-Blue Paper Folds -->
+                    <path d="M72 156 L160 214 L142 316 L118 310 Z" fill="url(#paperFront)" stroke="#93c5fd" stroke-width="1"/>
+                    <path d="M248 156 L160 214 L178 316 L202 310 Z" fill="url(#paperFront)" stroke="#93c5fd" stroke-width="1"/>
+                    <path d="M100 184 L160 210 L220 184 L178 316 L142 316 Z" fill="#fefce8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1.5"/>
+
+                    <!-- Delicate Pink Ribbon Bow -->
+                    <g transform="translate(160, 240)">
+                        <path d="M-4 4 C-16 24, -26 42, -38 56 C-28 54, -22 50, -16 60 C-8 42, -2 24, 2 6 Z" fill="#f472b6"/>
+                        <path d="M4 4 C16 24, 26 42, 38 56 C28 54, 22 50, 16 60 C8 42, 2 24, -2 6 Z" fill="#ec4899"/>
+                        <rect x="-30" y="-6" width="60" height="12" rx="6" fill="#db2777"/>
+                        <path d="M-2 0 C-16 -18, -44 -16, -40 2 C-36 14, -14 12, -2 2 Z" fill="#f9a8d4"/>
+                        <path d="M2 0 C16 -18, 44 -16, 40 2 C36 14, 14 12, 2 2 Z" fill="#f9a8d4"/>
+                        <rect x="-8" y="-8" width="16" height="16" rx="5" fill="#be185d"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-script text-4xl sm:text-5xl font-bold romantic-title-glow text-center mb-3">
+                Happy New Year 2027! 🌸
+            </h1>
+
+            <!-- Warm English Note Card -->
+            <div class="note-card w-full rounded-3xl px-6 py-5 sm:px-7 sm:py-6 text-center">
+                <p class="font-serif-elegant text-sm sm:text-base text-rose-900 leading-relaxed">
+                    Here's to a year full of genuine smiles, effortless laughs, and all the little moments that make life lighter. No matter how crazy 2027 gets, consider this your reminder that you're appreciated more than you know. Happy New Year!
+                </p>
+            </div>
+
+            <!-- Replay Button -->
+            <button id="replay-btn"
+                    type="button"
+                    class="mt-5 px-6 py-2.5 rounded-full bg-white/85 border border-pink-200 text-rose-600 text-xs sm:text-sm font-medium shadow-sm hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                Replay surprise ↺
+            </button>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Safe DOM references
+            const body = document.body;
+            const stage1 = document.getElementById('stage-1');
+            const stage2 = document.getElementById('stage-2');
+            const stage3 = document.getElementById('stage-3');
+            const stage4 = document.getElementById('stage-4');
+
+            const bowTrigger = document.getElementById('bow-trigger');
+            const couponCards = document.querySelectorAll('.coupon-card');
+            const vaultProgress = document.getElementById('vault-progress');
+            const continueGiftBtn = document.getElementById('continue-gift-btn');
+
+            const choiceArena = document.getElementById('choice-arena');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const noTooltip = document.getElementById('no-tooltip');
+            const replayBtn = document.getElementById('replay-btn');
+
+            const audioToggle = document.getElementById('audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const audioLabel = document.getElementById('audio-label');
+
+            const ambientCanvas = document.getElementById('ambient-canvas');
+            const ctx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+
+            // State
+            let bowOpened = false;
+            let unlockedCount = 0;
+            let noScale = 1;
+            let showAmbient = false;
+
+            // Web Audio API State
+            let audioCtx = null;
+            let isMuted = false;
+            let musicPlaying = false;
+            let musicTimer = null;
+            let chordIndex = 0;
+
+            function initAudio() {
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                } catch (err) {
+                    // Fail silently if browser blocks audio
+                }
+            }
+
+            function playSoftTone(freq, startTime, duration = 1.4, volume = 0.05) {
+                if (isMuted || !audioCtx) return;
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.0001, startTime);
+                    gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (err) {}
+            }
+
+            function playChime(step = 1) {
+                initAudio();
+                if (!audioCtx || isMuted) return;
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                const base = notes[(step - 1) % notes.length];
+                playSoftTone(base, now, 1.1, 0.06);
+                playSoftTone(base * 1.25, now + 0.1, 1.2, 0.045);
+            }
+
+            // Soft romantic chord progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+            const chords = [
+                [174.61, 220.00, 261.63, 329.63],
+                [164.81, 196.00, 246.94, 293.66],
+                [146.83, 174.61, 220.00, 261.63],
+                [130.81, 196.00, 246.94, 329.63]
+            ];
+
+            function scheduleRomanticLoop() {
+                if (!musicPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const chord = chords[chordIndex];
+                chord.forEach((freq, i) => {
+                    playSoftTone(freq, now + i * 0.35, 3.0, i === 0 ? 0.045 : 0.03);
+                });
+                chordIndex = (chordIndex + 1) % chords.length;
+                musicTimer = setTimeout(scheduleRomanticLoop, 3000);
+            }
+
+            function startRomanticMusic() {
+                initAudio();
+                if (musicPlaying) return;
+                musicPlaying = true;
+                if (audioToggle) {
+                    audioToggle.classList.remove('opacity-0', 'pointer-events-none');
+                }
+                scheduleRomanticLoop();
+            }
+
+            if (audioToggle) {
+                audioToggle.addEventListener('click', () => {
+                    isMuted = !isMuted;
+                    if (audioIcon) audioIcon.textContent = isMuted ? '🔇' : '🎵';
+                    if (audioLabel) audioLabel.textContent = isMuted ? 'Muted' : 'Sound On';
+                    if (!isMuted) initAudio();
+                });
+            }
+
+            // Stage Transition Helper
+            function goToStage(hideEl, showEl, bgClass) {
+                if (hideEl) {
+                    hideEl.classList.remove('stage-active');
+                    hideEl.classList.add('stage-hidden');
+                }
+                body.className = bgClass;
+                setTimeout(() => {
+                    if (showEl) {
+                        showEl.classList.remove('stage-hidden');
+                        showEl.classList.add('stage-active');
+                    }
+                }, 280);
+            }
+
+            // Reusable Sparkle / Confetti Burst
+            function spawnBurst(originX, originY, count = 12, symbols = ['💖', '✨', '🌸', '💕', '🎉']) {
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'burst-particle';
+                    el.textContent = symbols[i % symbols.length];
+                    el.style.left = `${originX}px`;
+                    el.style.top = `${originY}px`;
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const dist = 55 + Math.random() * 90;
+                    el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    el.style.setProperty('--ty', `${Math.sin(angle) * dist - 28}px`);
+                    el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 980);
+                }
+            }
+
+            // ==========================================
+            // STAGE 1: BOW CLICK HANDLER
+            // ==========================================
+            if (bowTrigger) {
+                bowTrigger.addEventListener('click', () => {
+                    if (bowOpened) return;
+                    bowOpened = true;
+                    playChime(1);
+                    bowTrigger.classList.add('untying');
+
+                    const rect = bowTrigger.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, ['✨', '💗', '🎀']);
+
+                    setTimeout(() => {
+                        goToStage(stage1, stage2, 'bg-stage-2');
+                    }, 760);
+                });
+            }
+
+            // ==========================================
+            // STAGE 2: 3D FLIP COUPON CARDS
+            // ==========================================
+            couponCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    if (card.classList.contains('flipped')) return;
+                    card.classList.add('flipped');
+                    unlockedCount += 1;
+
+                    playChime(unlockedCount);
+                    const rect = card.getBoundingClientRect();
+                    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, ['💖', '✨', '🌸']);
+
+                    if (vaultProgress) {
+                        vaultProgress.textContent = unlockedCount < 3
+                            ? `${unlockedCount} of 3 unlocked`
+                            : '3 of 3 unlocked!';
+                    }
+
+                    if (unlockedCount === 3) {
+                        setTimeout(() => {
+                            spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 22, ['🎉', '💖', '✨', '🌸', '🎊']);
+                            playChime(4);
+                            if (continueGiftBtn) {
+                                continueGiftBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+                                continueGiftBtn.classList.add('opacity-100', 'scale-100');
+                            }
+                        }, 360);
+                    }
+                });
+            });
+
+            if (continueGiftBtn) {
+                continueGiftBtn.addEventListener('click', () => {
+                    playChime(2);
+                    goToStage(stage2, stage3, 'bg-stage-3');
+                });
+            }
+
+            // ==========================================
+            // STAGE 3: PLAYFUL YES / NO PROMPT
+            // ==========================================
+            function dodgeNoButton(e) {
+                if (e) e.preventDefault();
+                if (!noBtn || !choiceArena) return;
+
+                if (noTooltip) noTooltip.style.opacity = '1';
+
+                noScale = Math.max(0.72, noScale - 0.06);
+                const arenaRect = choiceArena.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+
+                const maxX = Math.max(10, arenaRect.width - btnRect.width - 12);
+                const maxY = Math.max(10, arenaRect.height - btnRect.height - 8);
+                const randX = Math.floor(Math.random() * maxX);
+                const randY = Math.floor(Math.random() * maxY);
+
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randX}px`;
+                noBtn.style.top = `${randY}px`;
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+
+            if (noBtn) {
+                noBtn.addEventListener('mouseenter', dodgeNoButton);
+                noBtn.addEventListener('click', dodgeNoButton);
+                noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+            }
+
+            if (yesBtn) {
+                yesBtn.addEventListener('click', () => {
+                    spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 24, ['🌸', '💖', '✨', '🎉', '💕']);
+                    startRomanticMusic();
+                    showAmbient = true;
+                    goToStage(stage3, stage4, 'bg-stage-4');
+                });
+            }
+
+            // ==========================================
+            // STAGE 4: REPLAY SURPRISE RESET
+            // ==========================================
+            if (replayBtn) {
+                replayBtn.addEventListener('click', () => {
+                    bowOpened = false;
+                    unlockedCount = 0;
+                    noScale = 1;
+                    showAmbient = false;
+
+                    if (bowTrigger) bowTrigger.classList.remove('untying');
+
+                    couponCards.forEach((card) => card.classList.remove('flipped'));
+                    if (vaultProgress) vaultProgress.textContent = '0 of 3 unlocked';
+                    if (continueGiftBtn) {
+                        continueGiftBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                        continueGiftBtn.classList.remove('opacity-100', 'scale-100');
+                    }
+
+                    if (noTooltip) noTooltip.style.opacity = '0';
+                    if (noBtn) {
+                        noBtn.style.position = '';
+                        noBtn.style.left = '';
+                        noBtn.style.top = '';
+                        noBtn.style.transform = '';
+                    }
+
+                    goToStage(stage4, stage1, 'bg-stage-1');
+                });
+            }
+
+            // ==========================================
+            // AMBIENT FLOATING PETALS & SPARKLES
+            // ==========================================
+            let petals = [];
+
+            function resizeCanvas() {
+                if (!ambientCanvas) return;
+                ambientCanvas.width = window.innerWidth;
+                ambientCanvas.height = window.innerHeight;
+            }
+
+            function initPetals() {
+                petals = [];
+                for (let i = 0; i < 32; i++) {
+                    petals.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        size: Math.random() * 6 + 4,
+                        speedY: Math.random() * 0.8 + 0.35,
+                        speedX: (Math.random() - 0.5) * 0.5,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.02,
+                        opacity: Math.random() * 0.5 + 0.25,
+                        isSparkle: i % 3 === 0
+                    });
+                }
+            }
+
+            function renderAmbient() {
+                if (ctx && ambientCanvas) {
+                    ctx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+                    if (showAmbient) {
+                        petals.forEach((p) => {
+                            p.y += p.speedY;
+                            p.x += p.speedX + Math.sin(p.angle) * 0.2;
+                            p.angle += p.spin;
+                            if (p.y > ambientCanvas.height + 20) {
+                                p.y = -20;
+                                p.x = Math.random() * ambientCanvas.width;
+                            }
+                            ctx.save();
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.angle);
+                            ctx.globalAlpha = p.opacity;
+                            if (p.isSparkle) {
+                                ctx.beginPath();
+                                ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+                                ctx.fillStyle = '#ffffff';
+                                ctx.fill();
+                            } else {
+                                ctx.beginPath();
+                                ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                                ctx.fillStyle = '#f9a8d4';
+                                ctx.fill();
+                            }
+                            ctx.restore();
+                        });
+                    }
+                }
+                requestAnimationFrame(renderAmbient);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            initPetals();
+            renderAmbient();
+        });
+    </script>
+</body>
+</html>
